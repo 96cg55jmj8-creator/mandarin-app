@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="rouge">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>普通话 — Apprendre le Mandarin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Cinzel:wght@400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+[data-theme="rouge"]{--a:#C0392B;--al:#E74C3C;--ap:#FDECEA;--bg:#FAFAF8;--sf:#FFFFFF;--bd:#E8E4DC;--tx:#1A1A18;--mt:#7A7568;--ik:#2C2C28;--gd:#D4A017;--gn:#1A7A4A;--gnl:#27AE60;--gnp:#E8F8EE;--d1:rgba(192,57,43,0.07);--d2:rgba(212,160,23,0.08);}
+[data-theme="nuit"]{--a:#E05A4A;--al:#F07060;--ap:#3A1A18;--bg:#0E0E0D;--sf:#1A1A18;--bd:#2A2A26;--tx:#F0EDE8;--mt:#8A8780;--ik:#D8D5D0;--gd:#E0B830;--gn:#2AAE6A;--gnl:#3ACE7A;--gnp:#0A2018;--d1:rgba(224,90,74,0.1);--d2:rgba(224,184,48,0.08);}
+[data-theme="encre"]{--a:#2C3E7A;--al:#4A5EAA;--ap:#E8ECFA;--bg:#F2F4FA;--sf:#FFFFFF;--bd:#D4D8EC;--tx:#1A1A2A;--mt:#6A6880;--ik:#2C2C3A;--gd:#C09020;--gn:#1A7A4A;--gnl:#27AE60;--gnp:#E8F8EE;--d1:rgba(44,62,122,0.07);--d2:rgba(192,144,32,0.07);}
+[data-theme="jade"]{--a:#1A7A5A;--al:#27AE7A;--ap:#E8F8F2;--bg:#F2FAF6;--sf:#FFFFFF;--bd:#D0EAE0;--tx:#1A2A22;--mt:#5A7868;--ik:#1A2A22;--gd:#C08020;--gn:#1A7A5A;--gnl:#27AE7A;--gnp:#E8F8F2;--d1:rgba(26,122,90,0.08);--d2:rgba(192,128,32,0.07);}
+[data-theme="or"]{--a:#9A6A08;--al:#C08820;--ap:#FDF3D8;--bg:#FDFAF0;--sf:#FFFFFF;--bd:#EAE0C0;--tx:#1A1600;--mt:#786840;--ik:#1A1600;--gd:#9A6A08;--gn:#1A7A4A;--gnl:#27AE60;--gnp:#E8F8EE;--d1:rgba(154,106,8,0.08);--d2:rgba(154,106,8,0.05);}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background 0.3s,color 0.3s;}
+
+/* DECORATIVE BG */
+.deco-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.deco-circle{position:absolute;border-radius:50%;opacity:0.6;}
+.deco-c1{width:400px;height:400px;top:-100px;right:-100px;background:radial-gradient(circle,var(--d1),transparent 70%);}
+.deco-c2{width:300px;height:300px;bottom:-80px;left:-80px;background:radial-gradient(circle,var(--d2),transparent 70%);}
+.deco-char{position:absolute;font-family:'Noto Serif SC',serif;color:var(--a);opacity:0.04;font-size:180px;font-weight:700;line-height:1;user-select:none;}
+.deco-char1{top:-20px;left:-20px;}
+.deco-char2{bottom:60px;right:-10px;font-size:140px;}
+.deco-char3{top:40%;left:50%;transform:translate(-50%,-50%);font-size:220px;opacity:0.025;}
+
+.app{max-width:540px;margin:0 auto;padding:1.25rem 1rem 5rem;position:relative;z-index:1;}
+
+/* TOP BAR */
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding:0.7rem 1.1rem;background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.logo{font-family:'Noto Serif SC',serif;font-size:17px;color:var(--a);letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.logo-sub{font-size:10px;color:var(--mt);font-family:'Outfit',sans-serif;font-weight:400;letter-spacing:0.08em;}
+.top-right{display:flex;align-items:center;gap:6px;}
+.spill{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--bd);color:var(--ik);}
+.xpw{background:var(--bg);border:1px solid var(--bd);border-radius:999px;height:5px;width:40px;overflow:hidden;}
+.xpf{height:100%;background:var(--gd);border-radius:999px;transition:width 0.5s;width:0%;}
+.icob{background:var(--bg);border:1px solid var(--bd);border-radius:9px;width:30px;height:30px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.icob:hover{border-color:var(--a);background:var(--ap);}
+
+/* SCREENS */
+.screen{display:none;}.screen.active{display:block;}
+
+/* ===== HOME ===== */
+.home-hero{text-align:center;padding:1.75rem 1rem 1rem;position:relative;}
+.hero-char-main{font-family:'Noto Serif SC',serif;font-size:88px;color:var(--a);line-height:1;margin-bottom:0.4rem;text-shadow:5px 5px 0 rgba(0,0,0,0.05);animation:float 3.5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.hero-subtitle{font-size:13px;color:var(--mt);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;}
+.hero-title{font-size:20px;font-weight:600;color:var(--ik);}
+.hero-chars-row{display:flex;justify-content:center;gap:16px;margin-top:1rem;opacity:0.5;}
+.hcr-item{font-family:'Noto Serif SC',serif;font-size:22px;color:var(--a);}
+
+.sl{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--mt);margin:1.5rem 0 0.7rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bd);}
+
+/* SECTION CARDS */
+.section-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0.5rem;}
+.sec-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:1.125rem;cursor:pointer;transition:all 0.22s;position:relative;overflow:hidden;}
+.sec-card::before{content:'';position:absolute;inset:0;opacity:0;background:var(--ap);transition:opacity 0.2s;}
+.sec-card:hover::before{opacity:1;}
+.sec-card:hover{border-color:var(--a);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.06);}
+.sec-card-icon{font-size:28px;margin-bottom:8px;position:relative;}
+.sec-card-title{font-size:14px;font-weight:700;color:var(--ik);margin-bottom:3px;position:relative;}
+.sec-card-desc{font-size:11px;color:var(--mt);line-height:1.5;position:relative;}
+.sec-card-badge{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:999px;}
+.badge-hot{background:var(--ap);color:var(--a);}
+.badge-new{background:#E8F8EE;color:#1A7A4A;}
+.sec-card-deco{position:absolute;bottom:-8px;right:-4px;font-family:'Noto Serif SC',serif;font-size:52px;color:var(--a);opacity:0.06;line-height:1;pointer-events:none;}
+
+/* LESSON LIST */
+.lesson-list{display:flex;flex-direction:column;gap:7px;}
+.lcard{display:flex;align-items:center;gap:11px;background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:0.8rem 1rem;cursor:pointer;transition:all 0.2s;animation:sup 0.3s ease both;}
+@keyframes sup{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.lcard:hover{border-color:var(--a);transform:translateX(3px);}
+.lcard.locked{opacity:0.38;cursor:not-allowed;pointer-events:none;}
+.lcard.done{border-color:var(--gn);}
+.lcard.done .lnum{background:var(--gn);}
+.lnum{width:36px;height:36px;border-radius:10px;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.linfo{flex:1;}
+.lname{font-size:13px;font-weight:700;color:var(--ik);}
+.lmeta{font-size:11px;color:var(--mt);margin-top:1px;}
+.lbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.lb-done{background:var(--gnp);color:var(--gn);}
+.lb-new{background:var(--ap);color:var(--a);}
+.lb-lock{background:var(--bg);color:var(--mt);border:1px solid var(--bd);}
+
+.btn-sec{width:100%;padding:0.7rem;background:var(--sf);border:1px solid var(--bd);border-radius:11px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:var(--ik);cursor:pointer;transition:all 0.2s;margin-top:7px;}
+.btn-sec:hover{border-color:var(--a);color:var(--a);}
+
+/* ===== QUIZ ===== */
+.qhdr{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;}
+.bbk{background:none;border:none;cursor:pointer;color:var(--mt);font-size:19px;padding:4px;transition:color 0.2s;}
+.bbk:hover{color:var(--a);}
+.ptrak{flex:1;height:5px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden;}
+.pfill{height:100%;background:var(--a);border-radius:999px;transition:width 0.4s;}
+.qcnt{font-size:12px;color:var(--mt);font-weight:500;white-space:nowrap;}
+.qcard{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:1.75rem 1.25rem;text-align:center;margin-bottom:1.25rem;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;}
+.qlbl{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mt);}
+.qchar{font-family:'Noto Serif SC',serif;font-size:64px;line-height:1;color:var(--a);}
+.qpin{font-size:20px;font-weight:300;color:var(--ik);letter-spacing:0.06em;}
+.qmean{font-size:19px;font-weight:600;color:var(--ik);}
+.qtone{display:inline-block;background:var(--ap);color:var(--a);font-size:10px;font-weight:700;padding:2px 9px;border-radius:999px;}
+.qphrase{font-family:'Noto Serif SC',serif;font-size:28px;color:var(--a);line-height:1.4;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.1rem;}
+.opt{background:var(--sf);border:1.5px solid var(--bd);border-radius:11px;padding:0.7rem;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:var(--ik);cursor:pointer;transition:all 0.15s;text-align:center;line-height:1.4;}
+.opt:hover:not(:disabled){border-color:var(--a);background:var(--ap);color:var(--a);}
+.opt.correct{border-color:var(--gn)!important;background:var(--gnp)!important;color:var(--gn)!important;}
+.opt.wrong{border-color:var(--a)!important;background:var(--ap)!important;color:var(--a)!important;}
+.opt:disabled{cursor:default;}
+.fbbox{border-radius:11px;padding:0.8rem 1rem;margin-bottom:0.9rem;display:none;}
+.fbbox.show{display:block;}
+.fbbox.ok{background:var(--gnp);border:1px solid var(--gn);}
+.fbbox.ko{background:var(--ap);border:1px solid var(--a);}
+.fbt{font-size:13px;font-weight:700;margin-bottom:3px;}
+.fbt.ok{color:var(--gn);}
+.fbt.ko{color:var(--a);}
+.fbex{font-family:'Noto Serif SC',serif;font-size:12px;color:var(--mt);line-height:1.6;}
+.bmain{width:100%;padding:0.85rem;background:var(--a);color:#fff;border:none;border-radius:11px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background 0.15s;}
+.bmain:hover{background:var(--al);}
+.bmain.grn{background:var(--gn);}
+.bmain.grn:hover{background:var(--gnl);}
+
+/* WRITING CHALLENGE */
+.write-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:2rem 1.5rem;text-align:center;margin-bottom:1.25rem;}
+.wc-prompt{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mt);margin-bottom:0.75rem;}
+.wc-char{font-family:'Noto Serif SC',serif;font-size:80px;color:var(--a);line-height:1;margin-bottom:0.5rem;}
+.wc-meaning{font-size:16px;font-weight:600;color:var(--ik);margin-bottom:0.25rem;}
+.wc-hint{font-size:12px;color:var(--mt);}
+.write-input{width:100%;border:1.5px solid var(--bd);border-radius:11px;padding:0.75rem 1rem;font-family:'Outfit',sans-serif;font-size:18px;color:var(--ik);background:var(--sf);text-align:center;letter-spacing:0.1em;outline:none;transition:border-color 0.2s;margin-bottom:0.75rem;}
+.write-input:focus{border-color:var(--a);}
+.write-input.ok{border-color:var(--gn);background:var(--gnp);color:var(--gn);}
+.write-input.ko{border-color:var(--a);background:var(--ap);color:var(--a);}
+.tones-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:0.75rem;}
+.tone-btn{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ik);transition:all 0.15s;font-family:'Outfit',sans-serif;}
+.tone-btn:hover{border-color:var(--a);color:var(--a);}
+
+/* RESULT */
+.resc{text-align:center;padding:2rem 0 1.5rem;}
+.resi{font-size:52px;margin-bottom:0.7rem;}
+.rest{font-size:23px;font-weight:700;color:var(--ik);margin-bottom:5px;}
+.ress{font-size:13px;color:var(--mt);}
+.resgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:1.25rem 0;}
+.rsc{background:var(--sf);border:1px solid var(--bd);border-radius:11px;padding:0.8rem;text-align:center;}
+.rsv{font-size:22px;font-weight:700;color:var(--ik);}
+.rsl{font-size:10px;color:var(--mt);font-weight:500;margin-top:2px;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* FLASHCARD */
+.fcard{background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:2.5rem 2rem;text-align:center;margin-bottom:1.25rem;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;}
+.fchar{font-family:'Noto Serif SC',serif;font-size:84px;line-height:1;color:var(--a);}
+.fpin{font-size:16px;color:var(--mt);}
+.fmean{font-size:20px;font-weight:700;color:var(--ik);}
+.fex{font-family:'Noto Serif SC',serif;font-size:12px;color:var(--mt);line-height:1.7;max-width:280px;}
+.fhid{display:none;}
+.fbts{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.bhard{padding:0.7rem;background:var(--sf);border:1.5px solid var(--a);border-radius:11px;color:var(--a);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.bhard:hover{background:var(--ap);}
+.beasy{padding:0.7rem;background:var(--sf);border:1.5px solid var(--gn);border-radius:11px;color:var(--gn);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.beasy:hover{background:var(--gnp);}
+
+/* STATS */
+.stbig{font-size:50px;font-weight:700;color:var(--a);line-height:1;text-align:center;padding:1.25rem 0 0.5rem;}
+.stsub{font-size:13px;color:var(--mt);text-align:center;margin-bottom:1rem;}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:1rem;}
+.stc{background:var(--sf);border:1px solid var(--bd);border-radius:13px;padding:0.875rem;}
+.stcv{font-size:24px;font-weight:700;color:var(--ik);}
+.stcl{font-size:11px;color:var(--mt);margin-top:2px;}
+.lpi{display:flex;align-items:center;gap:9px;background:var(--sf);border:1px solid var(--bd);border-radius:11px;padding:0.65rem 0.9rem;margin-bottom:7px;}
+.lpe{font-size:17px;width:24px;text-align:center;}
+.lpn{font-size:12px;font-weight:600;color:var(--ik);}
+.lpbw{height:4px;background:var(--bg);border-radius:999px;margin-top:3px;overflow:hidden;}
+.lpb{height:100%;border-radius:999px;background:var(--a);transition:width 0.5s;}
+.lpb.done{background:var(--gn);}
+.lps{font-size:11px;font-weight:700;min-width:20px;text-align:right;}
+.lps.done{color:var(--gn);}
+.lps.nd{color:var(--mt);}
+.bdanger{width:100%;padding:0.7rem;background:var(--sf);border:1px solid var(--a);border-radius:11px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:var(--a);cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.bdanger:hover{background:var(--ap);}
+
+/* THEMES */
+.thgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:0.75rem;}
+.thcard{border-radius:13px;padding:1rem;cursor:pointer;border:2px solid transparent;transition:all 0.2s;position:relative;}
+.thcard:hover{transform:scale(1.02);}
+.thcard.act{box-shadow:0 0 0 2px var(--a);}
+.thsw{display:flex;gap:5px;margin-bottom:7px;}
+.sw{width:14px;height:14px;border-radius:50%;}
+.thn{font-size:12px;font-weight:700;}
+.thd{font-size:10px;opacity:0.6;margin-top:1px;}
+.thck{position:absolute;top:7px;right:9px;font-size:13px;display:none;}
+.thcard.act .thck{display:block;}
+
+/* PHRASE CARD */
+.phrase-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:1.75rem 1.25rem;text-align:center;margin-bottom:1.25rem;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.pc-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mt);}
+.pc-fr{font-size:18px;font-weight:600;color:var(--ik);line-height:1.4;}
+.pc-zh{font-family:'Noto Serif SC',serif;font-size:32px;color:var(--a);line-height:1.3;}
+.pc-pin{font-size:14px;color:var(--mt);}
+</style>
+</head>
+<body>
+<div class="deco-bg">
+  <div class="deco-circle deco-c1"></div>
+  <div class="deco-circle deco-c2"></div>
+  <div class="deco-char deco-char1">福</div>
+  <div class="deco-char deco-char2">龙</div>
+  <div class="deco-char deco-char3">中</div>
+</div>
+
+<div class="app">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo" onclick="goHome()">
+      <span>普通话</span>
+      <span class="logo-sub">MANDARIN</span>
+    </div>
+    <div class="top-right">
+      <span class="spill">🔥<span id="streak">0</span></span>
+      <span class="spill">❤️<span id="lives">5</span></span>
+      <div class="xpw"><div class="xpf" id="xpf"></div></div>
+      <span style="font-size:11px;color:var(--mt);font-weight:600;min-width:28px;"><span id="xpc">0</span>XP</span>
+      <button class="icob" onclick="showScreen('stats')">📊</button>
+      <button class="icob" onclick="showScreen('themes')">🎨</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-hero">
+      <div class="hero-char-main">中</div>
+      <div class="hero-subtitle">Bienvenue</div>
+      <div class="hero-title">Apprends le mandarin</div>
+      <div class="hero-chars-row">
+        <span class="hcr-item">你</span><span class="hcr-item">好</span>
+        <span class="hcr-item">学</span><span class="hcr-item">习</span>
+        <span class="hcr-item">汉</span><span class="hcr-item">字</span>
+      </div>
+    </div>
+
+    <div class="sl">Choisir une section</div>
+    <div class="section-cards">
+      <div class="sec-card" onclick="showSection('vocab')">
+        <span class="sec-card-badge badge-hot">POPULAIRE</span>
+        <div class="sec-card-icon">📚</div>
+        <div class="sec-card-title">Vocabulaire</div>
+        <div class="sec-card-desc">Quiz de mots par thèmes, flashcards et niveaux</div>
+        <div class="sec-card-deco">词</div>
+      </div>
+      <div class="sec-card" onclick="showSection('phrases')">
+        <span class="sec-card-badge badge-new">NOUVEAU</span>
+        <div class="sec-card-icon">💬</div>
+        <div class="sec-card-title">Phrases utiles</div>
+        <div class="sec-card-desc">Apprends les phrases essentielles du quotidien</div>
+        <div class="sec-card-deco">说</div>
+      </div>
+      <div class="sec-card" onclick="showSection('ecriture')">
+        <span class="sec-card-badge badge-new">NOUVEAU</span>
+        <div class="sec-card-icon">✍️</div>
+        <div class="sec-card-title">Écriture</div>
+        <div class="sec-card-desc">Devine le pinyin ou le sens d'un caractère</div>
+        <div class="sec-card-deco">写</div>
+      </div>
+      <div class="sec-card" onclick="startFlash()">
+        <div class="sec-card-icon">📇</div>
+        <div class="sec-card-title">Flashcards</div>
+        <div class="sec-card-desc">Révise tous les mots avec le système mémoriel</div>
+        <div class="sec-card-deco">记</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION VOCAB -->
+  <div class="screen" id="screen-vocab">
+    <div class="qhdr">
+      <button class="bbk" onclick="goHome()">←</button>
+      <span style="font-size:14px;font-weight:700;color:var(--ik);">📚 Vocabulaire</span>
+    </div>
+    <div class="sl">Leçons disponibles</div>
+    <div class="lesson-list" id="vocab-lesson-list"></div>
+  </div>
+
+  <!-- SECTION PHRASES -->
+  <div class="screen" id="screen-phrases">
+    <div class="qhdr">
+      <button class="bbk" onclick="goHome()">←</button>
+      <span style="font-size:14px;font-weight:700;color:var(--ik);">💬 Phrases utiles</span>
+    </div>
+    <div class="sl">Catégories</div>
+    <div class="lesson-list" id="phrase-lesson-list"></div>
+  </div>
+
+  <!-- SECTION ECRITURE -->
+  <div class="screen" id="screen-ecriture">
+    <div class="qhdr">
+      <button class="bbk" onclick="goHome()">←</button>
+      <span style="font-size:14px;font-weight:700;color:var(--ik);">✍️ Écriture & Pinyin</span>
+    </div>
+    <div class="sl">Modes d'entraînement</div>
+    <div class="lesson-list">
+      <div class="lcard" onclick="startWriteQuiz('pinyin')">
+        <div class="lnum">🔤</div>
+        <div class="linfo">
+          <div class="lname">Deviner le pinyin</div>
+          <div class="lmeta">On te montre un caractère, écris sa romanisation</div>
+        </div>
+        <span class="lbadge lb-new">Quiz</span>
+      </div>
+      <div class="lcard" onclick="startWriteQuiz('meaning')">
+        <div class="lnum">🈵</div>
+        <div class="linfo">
+          <div class="lname">Deviner le sens</div>
+          <div class="lmeta">On te montre un caractère, écris sa traduction</div>
+        </div>
+        <span class="lbadge lb-new">Quiz</span>
+      </div>
+      <div class="lcard" onclick="startWriteQuiz('char')">
+        <div class="lnum">🀄</div>
+        <div class="linfo">
+          <div class="lname">Trouver le caractère</div>
+          <div class="lmeta">On te donne le sens, retrouve le bon caractère parmi 4</div>
+        </div>
+        <span class="lbadge lb-new">QCM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ VOCAB / PHRASES -->
+  <div class="screen" id="screen-quiz">
+    <div class="qhdr">
+      <button class="bbk" onclick="goBack()">←</button>
+      <div class="ptrak"><div class="pfill" id="qprog"></div></div>
+      <span class="qcnt" id="qcnt">1/5</span>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qlbl" id="qlbl"></div>
+      <div id="qcontent"></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fbbox" id="fbbox">
+      <div class="fbt" id="fbt"></div>
+      <div class="fbex" id="fbex"></div>
+    </div>
+    <button class="bmain" id="nxtbtn" style="display:none;" onclick="nextQ()">Continuer →</button>
+  </div>
+
+  <!-- QUIZ ÉCRITURE -->
+  <div class="screen" id="screen-write">
+    <div class="qhdr">
+      <button class="bbk" onclick="showSection('ecriture')">←</button>
+      <div class="ptrak"><div class="pfill" id="wprog"></div></div>
+      <span class="qcnt" id="wcnt">1/10</span>
+    </div>
+    <div class="write-card" id="wcard">
+      <div class="wc-prompt" id="wprompt"></div>
+      <div class="wc-char" id="wchar"></div>
+      <div class="wc-meaning" id="wmean"></div>
+      <div class="wc-hint" id="whint"></div>
+    </div>
+    <!-- mode pinyin/meaning: saisie libre -->
+    <div id="write-input-zone">
+      <div class="tones-row" id="tones-row">
+        <button class="tone-btn" onclick="insertTone('ā')">ā</button>
+        <button class="tone-btn" onclick="insertTone('á')">á</button>
+        <button class="tone-btn" onclick="insertTone('ǎ')">ǎ</button>
+        <button class="tone-btn" onclick="insertTone('à')">à</button>
+        <button class="tone-btn" onclick="insertTone('ē')">ē</button>
+        <button class="tone-btn" onclick="insertTone('é')">é</button>
+        <button class="tone-btn" onclick="insertTone('ě')">ě</button>
+        <button class="tone-btn" onclick="insertTone('è')">è</button>
+        <button class="tone-btn" onclick="insertTone('ī')">ī</button>
+        <button class="tone-btn" onclick="insertTone('í')">í</button>
+        <button class="tone-btn" onclick="insertTone('ǐ')">ǐ</button>
+        <button class="tone-btn" onclick="insertTone('ì')">ì</button>
+        <button class="tone-btn" onclick="insertTone('ō')">ō</button>
+        <button class="tone-btn" onclick="insertTone('ú')">ú</button>
+        <button class="tone-btn" onclick="insertTone('ǔ')">ǔ</button>
+        <button class="tone-btn" onclick="insertTone('ù')">ù</button>
+      </div>
+      <input type="text" class="write-input" id="write-input" placeholder="Tape ta réponse..." autocomplete="off" autocorrect="off" spellcheck="false"/>
+      <button class="bmain" id="wcheckbtn" onclick="checkWrite()">Valider</button>
+    </div>
+    <!-- mode char: QCM -->
+    <div id="write-qcm-zone" style="display:none;">
+      <div class="opts" id="wopts"></div>
+    </div>
+    <div class="fbbox" id="wfbbox" style="margin-top:0.75rem;">
+      <div class="fbt" id="wfbt"></div>
+      <div class="fbex" id="wfbex"></div>
+    </div>
+    <button class="bmain" id="wnxtbtn" style="display:none;margin-top:0.5rem;" onclick="nextWrite()">Continuer →</button>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="screen" id="screen-flash">
+    <div class="qhdr">
+      <button class="bbk" onclick="goHome()">←</button>
+      <span style="font-size:12px;font-weight:500;color:var(--mt);" id="fcnt">Carte 1/40</span>
+    </div>
+    <div class="fcard">
+      <div class="fchar" id="fchar"></div>
+      <div class="fpin" id="fpin"></div>
+      <div class="fhid" id="frev">
+        <div class="fmean" id="fmean"></div>
+        <div class="fex" id="fex"></div>
+      </div>
+    </div>
+    <button class="bmain" id="frevbtn" onclick="revealFlash()">Voir la réponse</button>
+    <div class="fbts" id="fratebts" style="display:none;margin-top:9px;">
+      <button class="bhard" onclick="rateFlash(false)">😕 Difficile</button>
+      <button class="beasy" onclick="rateFlash(true)">😊 Facile</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="resc">
+      <div class="resi" id="resi"></div>
+      <div class="rest" id="rest"></div>
+      <div class="ress" id="ress"></div>
+    </div>
+    <div class="resgrid">
+      <div class="rsc"><div class="rsv" id="rsv1"></div><div class="rsl">Score</div></div>
+      <div class="rsc"><div class="rsv" id="rsv2"></div><div class="rsl">XP</div></div>
+      <div class="rsc"><div class="rsv" id="rsv3"></div><div class="rsl">Sec.</div></div>
+    </div>
+    <button class="bmain" style="margin-bottom:8px;" onclick="retryLesson()">Rejouer</button>
+    <button class="bmain grn" onclick="goHome()">Accueil</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="screen" id="screen-stats">
+    <div class="qhdr">
+      <button class="bbk" onclick="goHome()">←</button>
+      <span style="font-size:14px;font-weight:700;color:var(--ik);">Mes statistiques</span>
+    </div>
+    <div class="stbig" id="st-xp">0</div>
+    <div class="stsub">Points d'expérience</div>
+    <div class="stgrid">
+      <div class="stc"><div class="stcv" id="st-streak">0</div><div class="stcl">🔥 Série</div></div>
+      <div class="stc"><div class="stcv" id="st-done">0</div><div class="stcl">📚 Leçons finies</div></div>
+      <div class="stc"><div class="stcv" id="st-words">0</div><div class="stcl">📝 Mots débloqués</div></div>
+      <div class="stc"><div class="stcv" id="st-sess">0</div><div class="stcl">🎯 Sessions</div></div>
+    </div>
+    <div class="sl">Progression</div>
+    <div id="st-progress"></div>
+    <button class="bdanger" onclick="resetAll()">🗑 Réinitialiser</button>
+  </div>
+
+  <!-- THEMES -->
+  <div class="screen" id="screen-themes">
+    <div class="qhdr">
+      <button class="bbk" onclick="goHome()">←</button>
+      <span style="font-size:14px;font-weight:700;color:var(--ik);">Choisir un thème</span>
+    </div>
+    <div class="sl">Apparence</div>
+    <div class="thgrid" id="thgrid"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const THEMES=[
+  {id:'rouge',name:'Rouge Impérial',desc:'Classique & élégant',bg:'#FAFAF8',s1:'#C0392B',s2:'#D4A017',s3:'#1A7A4A'},
+  {id:'nuit',name:'Nuit de Pékin',desc:'Sombre & mystérieux',bg:'#0E0E0D',s1:'#E05A4A',s2:'#E0B830',s3:'#2AAE6A'},
+  {id:'encre',name:'Encre de Chine',desc:'Sobre & académique',bg:'#F2F4FA',s1:'#2C3E7A',s2:'#C09020',s3:'#1A7A4A'},
+  {id:'jade',name:'Jade & Bambou',desc:'Nature & sérénité',bg:'#F2FAF6',s1:'#1A7A5A',s2:'#C08020',s3:'#1A7A5A'},
+  {id:'or',name:'Or de la Cité',desc:'Luxe & raffinement',bg:'#FDFAF0',s1:'#9A6A08',s2:'#9A6A08',s3:'#1A7A4A'},
+];
+
+const VOCAB={
+  salutations:{label:'Salutations',emoji:'👋',section:'vocab',words:[
+    {char:'你好',pinyin:'nǐ hǎo',meaning:'Bonjour',example:'你好！我叫杰弗里。/ Bonjour, je m\'appelle Geoffrey.'},
+    {char:'谢谢',pinyin:'xiè xiè',meaning:'Merci',example:'谢谢你！/ Merci à toi !'},
+    {char:'再见',pinyin:'zài jiàn',meaning:'Au revoir',example:'明天见，再见！/ À demain, au revoir !'},
+    {char:'对不起',pinyin:'duì bu qǐ',meaning:'Pardon',example:'对不起，我迟到了。/ Désolé, je suis en retard.'},
+    {char:'没关系',pinyin:'méi guān xi',meaning:'Ce n\'est rien',example:'没关系，请坐！/ Ce n\'est rien, asseyez-vous !'},
+  ]},
+  nombres:{label:'Nombres',emoji:'🔢',section:'vocab',words:[
+    {char:'一',pinyin:'yī',meaning:'Un (1)',example:'一个苹果。/ Une pomme.'},
+    {char:'二',pinyin:'èr',meaning:'Deux (2)',example:'两个朋友。/ Deux amis.'},
+    {char:'三',pinyin:'sān',meaning:'Trois (3)',example:'三杯茶。/ Trois tasses de thé.'},
+    {char:'十',pinyin:'shí',meaning:'Dix (10)',example:'十分钟后。/ Dans dix minutes.'},
+    {char:'百',pinyin:'bǎi',meaning:'Cent (100)',example:'一百块钱。/ Cent yuans.'},
+  ]},
+  couleurs:{label:'Couleurs',emoji:'🎨',section:'vocab',words:[
+    {char:'红色',pinyin:'hóng sè',meaning:'Rouge',example:'中国国旗是红色的。/ Le drapeau chinois est rouge.'},
+    {char:'蓝色',pinyin:'lán sè',meaning:'Bleu',example:'天空是蓝色的。/ Le ciel est bleu.'},
+    {char:'白色',pinyin:'bái sè',meaning:'Blanc',example:'雪是白色的。/ La neige est blanche.'},
+    {char:'黑色',pinyin:'hēi sè',meaning:'Noir',example:'我喜欢黑色。/ J\'aime le noir.'},
+    {char:'绿色',pinyin:'lǜ sè',meaning:'Vert',example:'竹子是绿色的。/ Le bambou est vert.'},
+  ]},
+  famille:{label:'Famille',emoji:'👨‍👩‍👧',section:'vocab',words:[
+    {char:'爸爸',pinyin:'bà ba',meaning:'Papa',example:'我爸爸很高。/ Mon papa est grand.'},
+    {char:'妈妈',pinyin:'mā ma',meaning:'Maman',example:'我妈妈做饭很好。/ Ma maman cuisine très bien.'},
+    {char:'哥哥',pinyin:'gē ge',meaning:'Grand frère',example:'我哥哥住在北京。/ Mon grand frère vit à Pékin.'},
+    {char:'妹妹',pinyin:'mèi mei',meaning:'Petite sœur',example:'我妹妹很可爱。/ Ma petite sœur est adorable.'},
+    {char:'朋友',pinyin:'péng yǒu',meaning:'Ami(e)',example:'他是我最好的朋友。/ C\'est mon meilleur ami.'},
+  ]},
+  quotidien:{label:'Vie quotidienne',emoji:'🍚',section:'vocab',words:[
+    {char:'吃饭',pinyin:'chī fàn',meaning:'Manger',example:'我们去吃饭吧！/ Allons manger !'},
+    {char:'喝水',pinyin:'hē shuǐ',meaning:'Boire de l\'eau',example:'多喝水，身体好。/ Boire plus d\'eau, c\'est bon pour la santé.'},
+    {char:'睡觉',pinyin:'shuì jiào',meaning:'Dormir',example:'我要睡觉了，晚安！/ Je vais dormir, bonne nuit !'},
+    {char:'看书',pinyin:'kàn shū',meaning:'Lire',example:'他每天看书。/ Il lit chaque jour.'},
+    {char:'买东西',pinyin:'mǎi dōng xi',meaning:'Faire des courses',example:'我去买东西。/ Je fais des courses.'},
+  ]},
+  voyage:{label:'Voyage en Chine',emoji:'✈️',section:'vocab',words:[
+    {char:'机场',pinyin:'jī chǎng',meaning:'Aéroport',example:'去机场怎么走？/ Comment aller à l\'aéroport ?'},
+    {char:'火车',pinyin:'huǒ chē',meaning:'Train',example:'我坐火车去上海。/ Je prends le train pour Shanghai.'},
+    {char:'酒店',pinyin:'jiǔ diàn',meaning:'Hôtel',example:'这个酒店很好！/ Cet hôtel est très bien !'},
+    {char:'地图',pinyin:'dì tú',meaning:'Carte',example:'请给我看地图。/ Montrez-moi la carte, s\'il vous plaît.'},
+    {char:'餐厅',pinyin:'cān tīng',meaning:'Restaurant',example:'附近有餐厅吗？/ Y a-t-il un restaurant près d\'ici ?'},
+  ]},
+  hsk1:{label:'HSK 1 — Essentiels',emoji:'📖',section:'vocab',words:[
+    {char:'是',pinyin:'shì',meaning:'Être',example:'我是法国人。/ Je suis français.'},
+    {char:'不',pinyin:'bù',meaning:'Non / Ne pas',example:'我不明白。/ Je ne comprends pas.'},
+    {char:'有',pinyin:'yǒu',meaning:'Avoir',example:'我有一个问题。/ J\'ai une question.'},
+    {char:'很',pinyin:'hěn',meaning:'Très',example:'中文很难。/ Le chinois est très difficile.'},
+    {char:'来',pinyin:'lái',meaning:'Venir',example:'他来了！/ Il est arrivé !'},
+  ]},
+  chengdu:{label:'Culture & Kung Fu',emoji:'🥋',section:'vocab',words:[
+    {char:'武术',pinyin:'wǔ shù',meaning:'Arts martiaux',example:'少林武术很有名。/ Les arts martiaux Shaolin sont très célèbres.'},
+    {char:'功夫',pinyin:'gōng fū',meaning:'Kung Fu',example:'他练功夫很厉害。/ Il pratique le kung fu avec talent.'},
+    {char:'文化',pinyin:'wén huà',meaning:'Culture',example:'中国文化很丰富。/ La culture chinoise est très riche.'},
+    {char:'历史',pinyin:'lì shǐ',meaning:'Histoire',example:'郑州有悠久的历史。/ Zhengzhou a une longue histoire.'},
+    {char:'传统',pinyin:'chuán tǒng',meaning:'Tradition',example:'这是中国的传统。/ C\'est une tradition chinoise.'},
+  ]},
+};
+
+const PHRASES={
+  restaurant:{label:'Au restaurant',emoji:'🍜',section:'phrases',items:[
+    {zh:'我要一杯水',pinyin:'wǒ yào yī bēi shuǐ',fr:'Je voudrais un verre d\'eau',note:'Formule polie pour commander'},
+    {zh:'这个多少钱？',pinyin:'zhège duō shǎo qián',fr:'Combien ça coûte ?',note:'Essentiel pour faire ses courses'},
+    {zh:'好吃！',pinyin:'hǎo chī',fr:'C\'est délicieux !',note:'Le meilleur compliment'},
+    {zh:'我不吃肉',pinyin:'wǒ bù chī ròu',fr:'Je ne mange pas de viande',note:'Pratique pour les végétariens'},
+    {zh:'结账，谢谢',pinyin:'jié zhàng, xiè xiè',fr:'L\'addition, s\'il vous plaît',note:'Indispensable au restaurant'},
+  ]},
+  direction:{label:'Se déplacer',emoji:'🗺️',section:'phrases',items:[
+    {zh:'请问，地铁站在哪里？',pinyin:'qǐng wèn, dì tiě zhàn zài nǎ lǐ',fr:'Excusez-moi, où est le métro ?',note:'Très utile en ville'},
+    {zh:'我迷路了',pinyin:'wǒ mí lù le',fr:'Je suis perdu(e)',note:'En cas d\'urgence'},
+    {zh:'去火车站怎么走？',pinyin:'qù huǒ chē zhàn zěn me zǒu',fr:'Comment aller à la gare ?',note:'Pour se déplacer'},
+    {zh:'请停在这里',pinyin:'qǐng tíng zài zhè lǐ',fr:'Arrêtez-vous ici, s\'il vous plaît',note:'Dans un taxi'},
+    {zh:'左转还是右转？',pinyin:'zuǒ zhuǎn hái shì yòu zhuǎn',fr:'Tourner à gauche ou à droite ?',note:'Pour se repérer'},
+  ]},
+  social:{label:'Conversations',emoji:'🗣️',section:'phrases',items:[
+    {zh:'你叫什么名字？',pinyin:'nǐ jiào shén me míng zi',fr:'Comment tu t\'appelles ?',note:'Première question'},
+    {zh:'你从哪里来？',pinyin:'nǐ cóng nǎ lǐ lái',fr:'Tu viens d\'où ?',note:'Pour faire connaissance'},
+    {zh:'我听不懂',pinyin:'wǒ tīng bù dǒng',fr:'Je ne comprends pas',note:'Très important !'},
+    {zh:'请说慢一点',pinyin:'qǐng shuō màn yī diǎn',fr:'Parlez plus lentement, s\'il vous plaît',note:'Pour mieux comprendre'},
+    {zh:'我在学中文',pinyin:'wǒ zài xué zhōng wén',fr:'J\'apprends le chinois',note:'Pour briser la glace'},
+  ]},
+  urgence:{label:'Urgences & shopping',emoji:'🛒',section:'phrases',items:[
+    {zh:'帮帮我！',pinyin:'bāng bāng wǒ',fr:'Aidez-moi !',note:'En cas d\'urgence'},
+    {zh:'我需要医生',pinyin:'wǒ xū yào yī shēng',fr:'J\'ai besoin d\'un médecin',note:'Santé'},
+    {zh:'有没有折扣？',pinyin:'yǒu méi yǒu zhé kòu',fr:'Y a-t-il une réduction ?',note:'Pour négocier'},
+    {zh:'太贵了',pinyin:'tài guì le',fr:'C\'est trop cher',note:'Pour marchander'},
+    {zh:'我只是看看',pinyin:'wǒ zhǐ shì kàn kàn',fr:'Je regarde juste',note:'Dans une boutique'},
+  ]},
+};
+
+const VOCAB_ORDER=['salutations','nombres','couleurs','famille','quotidien','voyage','hsk1','chengdu'];
+const PHRASE_ORDER=['restaurant','direction','social','urgence'];
+
+// ===== STATE =====
+let S={xp:0,streak:0,lives:5,sessions:0,completed:[],theme:'rouge'};
+let quizState={type:'',lessonKey:'',questions:[],idx:0,score:0,t0:0,backTo:'vocab'};
+let writeState={mode:'',questions:[],idx:0,score:0,t0:0};
+let flashState={cards:[],idx:0};
+
+function loadS(){try{const d=JSON.parse(localStorage.getItem('mn3')||'{}');Object.assign(S,d);}catch(e){}}
+function saveS(){localStorage.setItem('mn3',JSON.stringify(S));}
+
+// ===== HEADER =====
+function updHdr(){
+  document.getElementById('streak').textContent=S.streak;
+  document.getElementById('lives').textContent=S.lives;
+  document.getElementById('xpc').textContent=S.xp;
+  document.getElementById('xpf').style.width=Math.min(100,S.xp%100)+'%';
+}
+
+// ===== NAVIGATION =====
+function goHome(){showScreen('home');updHdr();}
+function goBack(){
+  if(quizState.backTo==='phrases') showSection('phrases');
+  else showSection('vocab');
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  if(id==='stats') renderStats();
+  if(id==='themes') renderThemes();
+}
+function showSection(sec){
+  showScreen(sec);
+  if(sec==='vocab') renderVocabLessons();
+  if(sec==='phrases') renderPhraseLessons();
+}
+
+// ===== VOCAB LESSONS =====
+function renderVocabLessons(){
+  document.getElementById('vocab-lesson-list').innerHTML=VOCAB_ORDER.map((key,i)=>{
+    const l=VOCAB[key];
+    const done=S.completed.includes(key);
+    const locked=i>0&&!S.completed.includes(VOCAB_ORDER[i-1]);
+    const cls=done?'done':locked?'locked':'';
+    const badge=done?'<span class="lbadge lb-done">✓</span>':locked?'<span class="lbadge lb-lock">🔒</span>':'<span class="lbadge lb-new">Jouer</span>';
+    const click=locked?'':('startVocabQuiz("'+key+'")');
+    return '<div class="lcard '+cls+'" onclick="'+click+'" style="animation-delay:'+i*0.05+'s"><div class="lnum">'+l.emoji+'</div><div class="linfo"><div class="lname">'+l.label+'</div><div class="lmeta">'+l.words.length+' mots</div></div>'+badge+'</div>';
+  }).join('');
+}
+
+// ===== PHRASE LESSONS =====
+function renderPhraseLessons(){
+  document.getElementById('phrase-lesson-list').innerHTML=PHRASE_ORDER.map((key,i)=>{
+    const l=PHRASES[key];
+    const done=S.completed.includes('ph_'+key);
+    const cls=done?'done':'';
+    const badge=done?'<span class="lbadge lb-done">✓</span>':'<span class="lbadge lb-new">Jouer</span>';
+    return '<div class="lcard '+cls+'" onclick="startPhraseQuiz(\''+key+'\')" style="animation-delay:'+i*0.05+'s"><div class="lnum">'+l.emoji+'</div><div class="linfo"><div class="lname">'+l.label+'</div><div class="lmeta">'+l.items.length+' phrases</div></div>'+badge+'</div>';
+  }).join('');
+}
+
+// ===== BUILD QUIZ QUESTIONS =====
+function buildVocabQ(words){
+  return words.map(function(w,i){
+    const types=['char→meaning','meaning→char','pinyin→char'];
+    const t=types[i%3];
+    const others=words.filter(function(x){return x!==w;}).sort(function(){return Math.random()-0.5;}).slice(0,3);
+    const opts=[...others,w].sort(function(){return Math.random()-0.5;});
+    return {word:w,type:t,opts:opts};
+  });
+}
+function buildPhraseQ(items){
+  return items.map(function(item,i){
+    const t=i%2===0?'zh→fr':'fr→zh';
+    const allItems=Object.values(PHRASES).flatMap(function(g){return g.items;});
+    const others=allItems.filter(function(x){return x!==item;}).sort(function(){return Math.random()-0.5;}).slice(0,3);
+    const opts=[...others,item].sort(function(){return Math.random()-0.5;});
+    return {item:item,type:t,opts:opts};
+  });
+}
+
+// ===== START QUIZ =====
+function startVocabQuiz(key){
+  quizState={type:'vocab',lessonKey:key,questions:buildVocabQ(VOCAB[key].words),idx:0,score:0,t0:Date.now(),backTo:'vocab'};
+  showScreen('quiz');renderQ();
+}
+function startPhraseQuiz(key){
+  quizState={type:'phrases',lessonKey:'ph_'+key,questions:buildPhraseQ(PHRASES[key].items),idx:0,score:0,t0:Date.now(),backTo:'phrases'};
+  showScreen('quiz');renderQ();
+}
+
+// ===== RENDER QUESTION =====
+function renderQ(){
+  const q=quizState.questions[quizState.idx];
+  const total=quizState.questions.length;
+  document.getElementById('qcnt').textContent=(quizState.idx+1)+'/'+total;
+  document.getElementById('qprog').style.width=((quizState.idx/total)*100)+'%';
+  document.getElementById('fbbox').className='fbbox';
+  document.getElementById('nxtbtn').style.display='none';
+
+  if(quizState.type==='vocab'){
+    renderVocabQ(q);
+  }else{
+    renderPhraseQ(q);
+  }
+}
+
+function renderVocabQ(q){
+  const card=document.getElementById('qcard');
+  card.className='qcard';
+  if(q.type==='char→meaning'){
+    document.getElementById('qlbl').textContent='Que signifie ce caractère ?';
+    document.getElementById('qcontent').innerHTML='<div class="qchar">'+q.word.char+'</div><div class="qtone">'+q.word.pinyin+'</div>';
+    renderOpts(q.opts,'meaning',q.word.meaning,null);
+  }else if(q.type==='meaning→char'){
+    document.getElementById('qlbl').textContent='Quel caractère correspond à :';
+    document.getElementById('qcontent').innerHTML='<div class="qmean">'+q.word.meaning+'</div>';
+    renderOpts(q.opts,'char',q.word.char,'withpin');
+  }else{
+    document.getElementById('qlbl').textContent='Quel caractère se prononce :';
+    document.getElementById('qcontent').innerHTML='<div class="qpin">'+q.word.pinyin+'</div>';
+    renderOpts(q.opts,'char',q.word.char,'nopin');
+  }
+}
+
+function renderPhraseQ(q){
+  document.getElementById('qlbl').textContent=q.type==='zh→fr'?'Que signifie cette phrase ?':'Quelle phrase correspond à :';
+  if(q.type==='zh→fr'){
+    document.getElementById('qcontent').innerHTML='<div class="pc-zh">'+q.item.zh+'</div><div class="pc-pin">'+q.item.pinyin+'</div>';
+    renderPhraseOpts(q.opts,'fr',q.item.fr);
+  }else{
+    document.getElementById('qcontent').innerHTML='<div class="pc-fr">'+q.item.fr+'</div>';
+    renderPhraseOpts(q.opts,'zh',q.item.zh);
+  }
+}
+
+function renderOpts(options,field,correctVal,mode){
+  const c=document.getElementById('opts');c.innerHTML='';
+  options.forEach(function(o){
+    const btn=document.createElement('button');
+    btn.className='opt';
+    if(field==='meaning'){
+      btn.textContent=o.meaning;
+    }else if(mode==='nopin'){
+      btn.innerHTML='<span style="font-family:\'Noto Serif SC\',serif;font-size:28px">'+o.char+'</span>';
+    }else if(mode==='withpin'){
+      btn.innerHTML='<span style="font-family:\'Noto Serif SC\',serif;font-size:22px">'+o.char+'</span><br><span style="font-size:10px;color:var(--mt)">'+o.pinyin+'</span>';
+    }else{
+      btn.innerHTML='<span style="font-family:\'Noto Serif SC\',serif;font-size:22px">'+o.char+'</span>';
+    }
+    btn.dataset.correct=(o[field]===correctVal)?'1':'0';
+    btn.addEventListener('click',function(){handleQ(btn,quizState.questions[quizState.idx]);});
+    c.appendChild(btn);
+  });
+}
+
+function renderPhraseOpts(options,field,correctVal){
+  const c=document.getElementById('opts');c.innerHTML='';
+  options.forEach(function(o){
+    const btn=document.createElement('button');
+    btn.className='opt';
+    if(field==='fr'){btn.textContent=o.fr;}
+    else{btn.innerHTML='<span style="font-family:\'Noto Serif SC\',serif;font-size:16px;line-height:1.4">'+o.zh+'</span>';}
+    btn.dataset.correct=(o[field]===correctVal)?'1':'0';
+    btn.addEventListener('click',function(){handleQ(btn,quizState.questions[quizState.idx]);});
+    c.appendChild(btn);
+  });
+}
+
+function handleQ(btn,q){
+  if(btn.disabled)return;
+  document.querySelectorAll('#opts .opt').forEach(function(b){b.disabled=true;});
+  const ok=btn.dataset.correct==='1';
+  const fb=document.getElementById('fbbox');
+  if(ok){
+    btn.classList.add('correct');
+    fb.className='fbbox ok show';
+    document.getElementById('fbt').className='fbt ok';
+    document.getElementById('fbt').textContent='✓ Excellent !';
+    if(quizState.type==='vocab'){document.getElementById('fbex').textContent=q.word.example;}
+    else{document.getElementById('fbex').textContent=q.item.note+' — '+q.item.pinyin;}
+    quizState.score++;
+  }else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('#opts .opt').forEach(function(b){if(b.dataset.correct==='1')b.classList.add('correct');});
+    fb.className='fbbox ko show';
+    document.getElementById('fbt').className='fbt ko';
+    if(quizState.type==='vocab'){
+      document.getElementById('fbt').textContent='✗ Réponse : '+q.word.char+' — '+q.word.meaning;
+      document.getElementById('fbex').textContent=q.word.example;
+    }else{
+      document.getElementById('fbt').textContent='✗ Réponse : '+q.item.zh;
+      document.getElementById('fbex').textContent=q.item.fr+' — '+q.item.pinyin;
+    }
+    S.lives=Math.max(0,S.lives-1);
+  }
+  document.getElementById('nxtbtn').style.display='block';
+  updHdr();
+}
+
+function nextQ(){
+  quizState.idx++;
+  if(quizState.idx>=quizState.questions.length) finishQuiz();
+  else renderQ();
+}
+
+function finishQuiz(){
+  const el=Math.round((Date.now()-quizState.t0)/1000);
+  const total=quizState.questions.length;
+  const xp=quizState.score*12;
+  S.xp+=xp;S.streak++;S.sessions++;
+  if(quizState.score>=Math.ceil(total*0.6)&&!S.completed.includes(quizState.lessonKey))S.completed.push(quizState.lessonKey);
+  saveS();updHdr();
+  const pct=Math.round((quizState.score/total)*100);
+  document.getElementById('resi').textContent=pct>=80?'🏆':pct>=60?'👍':'📚';
+  document.getElementById('rest').textContent=pct>=80?'Superbe !':pct>=60?'Bien joué !':'Continue !';
+  document.getElementById('ress').textContent=pct+'% de bonnes réponses';
+  document.getElementById('rsv1').textContent=quizState.score+'/'+total;
+  document.getElementById('rsv2').textContent='+'+xp;
+  document.getElementById('rsv3').textContent=el;
+  showScreen('result');
+}
+function retryLesson(){
+  if(quizState.type==='vocab') startVocabQuiz(quizState.lessonKey);
+  else startPhraseQuiz(quizState.lessonKey.replace('ph_',''));
+}
+
+// ===== WRITING QUIZ =====
+function startWriteQuiz(mode){
+  const all=Object.values(VOCAB).flatMap(function(v){return v.words;}).sort(function(){return Math.random()-0.5;}).slice(0,10);
+  writeState={mode:mode,questions:all,idx:0,score:0,t0:Date.now()};
+  showScreen('write');
+  renderWrite();
+}
+
+function renderWrite(){
+  const q=writeState.questions[writeState.idx];
+  const total=writeState.questions.length;
+  document.getElementById('wcnt').textContent=(writeState.idx+1)+'/'+total;
+  document.getElementById('wprog').style.width=((writeState.idx/total)*100)+'%';
+  document.getElementById('wfbbox').className='fbbox';
+  document.getElementById('wnxtbtn').style.display='none';
+
+  if(writeState.mode==='pinyin'){
+    document.getElementById('wprompt').textContent='Écris le pinyin de ce caractère';
+    document.getElementById('wchar').textContent=q.char;
+    document.getElementById('wmean').textContent=q.meaning;
+    document.getElementById('whint').textContent='';
+    document.getElementById('write-input-zone').style.display='block';
+    document.getElementById('write-qcm-zone').style.display='none';
+    document.getElementById('tones-row').style.display='flex';
+    const inp=document.getElementById('write-input');
+    inp.value='';inp.className='write-input';inp.disabled=false;
+    document.getElementById('wcheckbtn').style.display='block';
+    setTimeout(function(){inp.focus();},100);
+  }else if(writeState.mode==='meaning'){
+    document.getElementById('wprompt').textContent='Écris la traduction en français';
+    document.getElementById('wchar').textContent=q.char;
+    document.getElementById('wmean').textContent='';
+    document.getElementById('whint').textContent=q.pinyin;
+    document.getElementById('write-input-zone').style.display='block';
+    document.getElementById('write-qcm-zone').style.display='none';
+    document.getElementById('tones-row').style.display='none';
+    const inp=document.getElementById('write-input');
+    inp.value='';inp.className='write-input';inp.disabled=false;
+    document.getElementById('wcheckbtn').style.display='block';
+    setTimeout(function(){inp.focus();},100);
+  }else{
+    // char mode: QCM
+    document.getElementById('wprompt').textContent='Quel caractère correspond à :';
+    document.getElementById('wchar').textContent='';
+    document.getElementById('wmean').textContent=q.meaning;
+    document.getElementById('whint').textContent=q.pinyin;
+    document.getElementById('write-input-zone').style.display='none';
+    document.getElementById('write-qcm-zone').style.display='block';
+    const all=Object.values(VOCAB).flatMap(function(v){return v.words;});
+    const others=all.filter(function(w){return w.char!==q.char;}).sort(function(){return Math.random()-0.5;}).slice(0,3);
+    const opts=[...others,q].sort(function(){return Math.random()-0.5;});
+    const c=document.getElementById('wopts');c.innerHTML='';
+    opts.forEach(function(o){
+      const btn=document.createElement('button');
+      btn.className='opt';
+      btn.innerHTML='<span style="font-family:\'Noto Serif SC\',serif;font-size:28px">'+o.char+'</span>';
+      btn.dataset.correct=(o.char===q.char)?'1':'0';
+      btn.addEventListener('click',function(){handleWriteQCM(btn,q);});
+      c.appendChild(btn);
+    });
+  }
+}
+
+function insertTone(t){
+  const inp=document.getElementById('write-input');
+  const pos=inp.selectionStart;
+  inp.value=inp.value.slice(0,pos)+t+inp.value.slice(pos);
+  inp.focus();inp.setSelectionRange(pos+1,pos+1);
+}
+
+function checkWrite(){
+  const q=writeState.questions[writeState.idx];
+  const inp=document.getElementById('write-input');
+  const val=inp.value.trim().toLowerCase();
+  const correct=writeState.mode==='pinyin'?q.pinyin.toLowerCase():q.meaning.toLowerCase();
+  const ok=val===correct||correct.includes(val)&&val.length>2;
+  inp.disabled=true;
+  if(ok){
+    inp.className='write-input ok';
+    showWFeedback(true,'✓ Bravo !',q.example);
+    writeState.score++;
+  }else{
+    inp.className='write-input ko';
+    showWFeedback(false,'✗ Réponse : '+(writeState.mode==='pinyin'?q.pinyin:q.meaning),q.example);
+    S.lives=Math.max(0,S.lives-1);
+  }
+  document.getElementById('wcheckbtn').style.display='none';
+  document.getElementById('wnxtbtn').style.display='block';
+  updHdr();
+}
+
+function handleWriteQCM(btn,q){
+  if(btn.disabled)return;
+  document.querySelectorAll('#wopts .opt').forEach(function(b){b.disabled=true;});
+  const ok=btn.dataset.correct==='1';
+  if(ok){
+    btn.classList.add('correct');
+    showWFeedback(true,'✓ Bravo !',q.example);
+    writeState.score++;
+  }else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('#wopts .opt').forEach(function(b){if(b.dataset.correct==='1')b.classList.add('correct');});
+    showWFeedback(false,'✗ Réponse : '+q.char+' — '+q.meaning,q.example);
+    S.lives=Math.max(0,S.lives-1);
+  }
+  document.getElementById('wnxtbtn').style.display='block';
+  updHdr();
+}
+
+function showWFeedback(ok,title,ex){
+  const fb=document.getElementById('wfbbox');
+  fb.className='fbbox '+(ok?'ok':'ko')+' show';
+  document.getElementById('wfbt').className='fbt '+(ok?'ok':'ko');
+  document.getElementById('wfbt').textContent=title;
+  document.getElementById('wfbex').textContent=ex;
+}
+
+function nextWrite(){
+  writeState.idx++;
+  if(writeState.idx>=writeState.questions.length){
+    const el=Math.round((Date.now()-writeState.t0)/1000);
+    const total=writeState.questions.length;
+    const xp=writeState.score*10;
+    S.xp+=xp;S.streak++;S.sessions++;saveS();updHdr();
+    const pct=Math.round((writeState.score/total)*100);
+    document.getElementById('resi').textContent=pct>=80?'🏆':pct>=60?'👍':'📚';
+    document.getElementById('rest').textContent=pct>=80?'Superbe !':pct>=60?'Bien joué !':'Continue !';
+    document.getElementById('ress').textContent=pct+'% de bonnes réponses';
+    document.getElementById('rsv1').textContent=writeState.score+'/'+total;
+    document.getElementById('rsv2').textContent='+'+xp;
+    document.getElementById('rsv3').textContent=el;
+    quizState.type='write';
+    showScreen('result');
+  }else{renderWrite();}
+}
+
+// ===== FLASHCARDS =====
+function startFlash(){
+  flashState.cards=Object.values(VOCAB).flatMap(function(v){return v.words;}).sort(function(){return Math.random()-0.5;});
+  flashState.idx=0;loadFlash();showScreen('flash');
+}
+function loadFlash(){
+  const w=flashState.cards[flashState.idx];
+  document.getElementById('fcnt').textContent='Carte '+(flashState.idx+1)+'/'+flashState.cards.length;
+  document.getElementById('fchar').textContent=w.char;
+  document.getElementById('fpin').textContent=w.pinyin;
+  document.getElementById('fmean').textContent=w.meaning;
+  document.getElementById('fex').textContent=w.example;
+  document.getElementById('frev').classList.add('fhid');
+  document.getElementById('frevbtn').style.display='block';
+  document.getElementById('fratebts').style.display='none';
+}
+function revealFlash(){
+  document.getElementById('frev').classList.remove('fhid');
+  document.getElementById('frevbtn').style.display='none';
+  document.getElementById('fratebts').style.display='grid';
+}
+function rateFlash(easy){
+  if(easy){S.xp+=5;S.streak++;}
+  flashState.idx++;
+  if(flashState.idx>=flashState.cards.length){alert('Tu as révisé toutes les cartes ! 🎉');goHome();}
+  else{loadFlash();updHdr();saveS();}
+}
+
+// ===== STATS =====
+function renderStats(){
+  const allKeys=[...VOCAB_ORDER,...PHRASE_ORDER.map(function(k){return 'ph_'+k;})];
+  const totalWords=VOCAB_ORDER.reduce(function(a,k){return a+VOCAB[k].words.length;},0);
+  const unlockedWords=VOCAB_ORDER.filter(function(k){return S.completed.includes(k);}).reduce(function(a,k){return a+VOCAB[k].words.length;},0);
+  document.getElementById('st-xp').textContent=S.xp;
+  document.getElementById('st-streak').textContent=S.streak;
+  document.getElementById('st-done').textContent=S.completed.length+'/'+allKeys.length;
+  document.getElementById('st-words').textContent=unlockedWords+'/'+totalWords;
+  document.getElementById('st-sess').textContent=S.sessions;
+  const prog=document.getElementById('st-progress');
+  prog.innerHTML='';
+  VOCAB_ORDER.forEach(function(key){
+    const l=VOCAB[key];const done=S.completed.includes(key);
+    prog.innerHTML+='<div class="lpi"><div class="lpe">'+l.emoji+'</div><div class="linfo" style="flex:1"><div class="lpn">'+l.label+'</div><div class="lpbw"><div class="lpb '+(done?'done':'')+'" style="width:'+(done?100:0)+'%"></div></div></div><div class="lps '+(done?'done':'nd')+'">'+(done?'✓':'–')+'</div></div>';
+  });
+  PHRASE_ORDER.forEach(function(key){
+    const l=PHRASES[key];const done=S.completed.includes('ph_'+key);
+    prog.innerHTML+='<div class="lpi"><div class="lpe">'+l.emoji+'</div><div class="linfo" style="flex:1"><div class="lpn">'+l.label+'</div><div class="lpbw"><div class="lpb '+(done?'done':'')+'" style="width:'+(done?100:0)+'%"></div></div></div><div class="lps '+(done?'done':'nd')+'">'+(done?'✓':'–')+'</div></div>';
+  });
+}
+function resetAll(){
+  if(!confirm('Réinitialiser toute la progression ?'))return;
+  S={xp:0,streak:0,lives:5,sessions:0,completed:[],theme:S.theme};saveS();goHome();
+}
+
+// ===== THEMES =====
+function renderThemes(){
+  document.getElementById('thgrid').innerHTML=THEMES.map(function(t){
+    return '<div class="thcard '+(S.theme===t.id?'act':'')+'" onclick="applyTheme(\''+t.id+'\')" style="background:'+t.bg+'"><div class="thsw"><div class="sw" style="background:'+t.s1+'"></div><div class="sw" style="background:'+t.s2+'"></div><div class="sw" style="background:'+t.s3+'"></div></div><div class="thn" style="color:'+t.s1+'">'+t.name+'</div><div class="thd" style="color:#888">'+t.desc+'</div><div class="thck" style="color:'+t.s1+'">✓</div></div>';
+  }).join('');
+}
+function applyTheme(id){
+  S.theme=id;document.documentElement.setAttribute('data-theme',id);saveS();renderThemes();
+}
+
+// ===== INIT =====
+document.getElementById('write-input').addEventListener('keydown',function(e){if(e.key==='Enter')checkWrite();});
+loadS();applyTheme(S.theme);updHdr();
+</script>
+</body>
+</html>
